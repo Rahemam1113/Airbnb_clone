@@ -1,5 +1,6 @@
 const mongoose = require("mongoose");//importing mongoose
 const Schema = mongoose.Schema;
+const Review = require("./review.js");
 
 const listingSchema = new Schema ({// this is a schema for the table (like column names)
     title: {
@@ -18,6 +19,18 @@ const listingSchema = new Schema ({// this is a schema for the table (like colum
     price: Number,
     location: String,
     country: String,
+    reviews: [
+        {
+            type: Schema.Types.ObjectId,
+            ref: "Review",
+        },
+    ],
+});
+
+listingSchema.post("findOneAndDelete", async (listing) => {
+    if(listing){
+        await Review.deleteMany({_id : {$in: listing.reviews}})
+    }
 });
 
 const Listing = mongoose.model("Listing", listingSchema);//Listing is the name of the table and listingSchema is the attributes name in the table 

@@ -9,8 +9,6 @@ body {
     flex: 1;
 }
 
-
-
 .navbar {
     height: 5rem;
     background-color: white;
@@ -61,7 +59,7 @@ body {
 }
 
 /* Cards */
-.card{
+.listing-card{
     border: none !important;
     margin-bottom: 2rem ;
 
